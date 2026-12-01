@@ -11,44 +11,41 @@ Laboratorio de desarrollo backend construido con **Node.js** y **MySQL 8** sobre
 
 ## Estructura del Proyecto
 
-```text
-lab-backend/
-├── db.js            # Configuración y creación del pool de conexiones a MySQL
-├── usuarios.js      # Módulo CRUD (crearTabla, crearUsuario, listarUsuarios, actualizarUsuario, eliminarUsuario)
-├── index.js         # Script de prueba del ciclo de vida completo
-├── .env.example     # Plantilla de variables de entorno requeridas
-└── package.json     # Dependencias y configuración del proyecto
+    lab-backend/
+    ├── db.js            # Configuración y creación del pool de conexiones a MySQL
+    ├── usuarios.js      # Módulo CRUD (crearTabla, crearUsuario, listarUsuarios, actualizarUsuario, eliminarUsuario)
+    ├── index.js         # Script de prueba del ciclo de vida completo
+    ├── .env.example     # Plantilla de variables de entorno requeridas
+    └── package.json     # Dependencias y configuración del proyecto
 
-Requisitos Previos
-Node.js (v18 o superior)
+## Requisitos Previos
 
-Docker y Docker Compose (o contenedor MySQL 8 activo)
+* Node.js (v18 o superior)
+* Docker y Docker Compose (o contenedor MySQL 8 activo)
 
-Instalación y Uso
-Clonar el repositorio e instalar dependencias:
+## Instalación y Uso
 
-Bash
-git clone [https://github.com/Frios1905/lab-backend.git](https://github.com/Frios1905/lab-backend.git)
-cd lab-backend
-npm install
-Configurar las variables de entorno:
+1. **Clonar el repositorio e instalar dependencias:**
 
-Bash
-cp .env.example .env
-Completá DB_PASSWORD y los datos de tu instancia en .env.
+       git clone [https://github.com/Frios1905/lab-backend.git](https://github.com/Frios1905/lab-backend.git)
+       cd lab-backend
+       npm install
 
-Levantar la base de datos en Docker (si no existe el contenedor):
+2. **Configurar las variables de entorno:**
 
-Bash
-docker run -d --name mysql-lab \
-  -e MYSQL_ROOT_PASSWORD=tu_password \
-  -e MYSQL_DATABASE=laboratorio \
-  -p 3306:3306 mysql:8
-Ejecutar el flujo de prueba CRUD:
+       cp .env.example .env
 
-Bash
-node index.js
-Próximos Pasos
-[ ] Exponer los endpoints CRUD mediante una API REST con Express.
+   Completá `DB_PASSWORD` y los datos de tu instancia en `.env`.
 
-[ ] Agregar validación de datos de entrada y manejo centralizado de errores HTTP.
+3. **Levantar la base de datos en Docker (si no existe el contenedor):**
+
+       docker run -d --name mysql-lab -e MYSQL_ROOT_PASSWORD=tu_password -e MYSQL_DATABASE=laboratorio -p 3306:3306 mysql:8
+
+4. **Ejecutar el flujo de prueba CRUD:**
+
+       node index.js
+
+## Próximos Pasos
+
+* [ ] Exponer los endpoints CRUD mediante una API REST con **Express**.
+* [ ] Agregar validación de datos de entrada y manejo centralizado de errores HTTP.
